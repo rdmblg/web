@@ -1,4 +1,16 @@
-<!DOCTYPE html>
+<!-- 자바스크립트
+: 동적인 웹 페이지를 만들기 위해 탄생
+넷스케이프가 웹 브라우저용 언어로 개발
+브라우저에서 바로 실행되는 웹 표준 언어
+
+널리 쓰이는 이유: 인터프리터(컴파일 과정x), 동적(변수 타입x), 이벤트 중심
+쓰이는 곳: 입력 및 계산, 동적 제어, 브라우저 제어, 웹 서버 통신
+
+내부 자바스크립트: <script></script> 태그 사이에 직접 작성, 여러번 삽입 가능
+외부 자바스크립트: 코드로 js파일 저장, <script="파일명.js"></script>로 불러옴
+인라인 자바스크립트: onclick, onmouseover 같은 HTML 태그 안에 작성 -->
+
+<!-- <!DOCTYPE html>
 <html>
     <head>
         <meta charset="utf-8">
@@ -21,4 +33,49 @@
             e.style.color = "red";
         </script>
     </body>
-</html> 
+</html>  -->
+
+
+
+
+<!-- document 객체: 웹브라우저가 현재 열려 있는 HTML 페이지 전체를 나타내는 객체
+document.getElementById(id): 페이지 안에서 지정한 id 속성을 가진 요소를 찾아, 그 요소에 대한 참조를 돌려주는 함수
+== 찾아낸 요소의 innerHTML(태그 안에 들어 있는 내용)이나 style 같은 속성을 바꾸면 화면이 즉시 바뀜
+<p id="msg">안녕하세요</p> 여기서 innerHTML은 '안녕하세요' -->
+
+<!-- <h1 id="greet"
+onmouseover="this.style.backgroundColor = 'yellow'"
+onmouseout="this.style.backgroundColor = 'white'">여기에 내용이 들어갑니다.</h1>
+<script>
+    document.getElementById("greet").innerHTML = "안녕!"
+
+    let el = document.getElementById("greet");
+    el.innerHTML = "안녕하세용가리!";
+    el.style.color = "blue";
+</script> -->
+<!--여기에서 el은 변수 이름이라 아무거나 써도됨
+내용을 바꾸려면 꼭! innerHTML을 붙여야함
+
+1번 방식: 여러 개 바꾸면 길고 매번 태그를 다시 찾음
+2번 방식: 한 번 변수를 설정해두고 계속 씀
+let el = document.getElementById("greet");
+el.innerHTML = "안녕!";
+el.style.color = "blue";
+el.style.backgroundColor = "yellow";-->
+
+
+<!--결과를 보여주는 두 가지 방법-->
+<script>
+    document.write("치이카와이");
+</script>
+
+<body>
+    <h1 id="baby"></h1>
+    <script>
+        let baby = document.getElementById("baby");
+        baby.innerHTML = "안녕하세용가리";
+    </script>
+</body>
+<!--document.write()는 문서 전체 스트림에 이어서 쓰고(위에서부터 한줄씩 읽어서 페이지를 만들어감),
+getElementById()는 미리 준비된 요소 하나만 바꾼다 — 실제 동적 페이지는 후자를 훨씬 더 많이 사용한다.
+-->

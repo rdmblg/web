@@ -1,0 +1,43 @@
+<!-- 이름 : <input id="name" type="text"><br>
+나이 : <input id="age" type="text"><br>
+취미 : <input id="j" type="text"><br>
+<button onclick="makeIntro()">자기소개 만들기</button><br>
+결과 : <input id="Intro" type="text" readonly>
+<script>
+    function makeIntro(){
+        let n = document.getElementById("name").value;
+        let a = document.getElementById("age").value;
+        let j = document.getElementById("j").value;
+        let m = `저는 ${n}이고, ${a}살입니다. 제 취미는 ${j}입니다.`;
+        document.getElementById("Intro").value = m;
+    }
+</script> -->
+
+<!-- 
+템플릿 문자열
+벡틱(`)으로 감싼 문자열 안에 ${표현식} 넣기
+<script>
+    let item = "사과";
+    let price = 1000;
+    let msg = `이 ${item}의 가격은 ${price}입니다.`;
+    document.write(msg);
+</script>
+
+백틱 방식  `이름: ${name}`
+연결 방식  "이름: " + name
+— 변수가 많아질수록 템플릿 문자열이 훨씬 읽기 쉽다. -->
+
+
+이름: <input type="text" id="name"><br>
+나이: <input type="text" id="age"><br>
+<button onclick="makeIntro()">눌러용</button><br>
+결과: <input type="text" readonly id="result">
+
+<script>
+    function makeIntro() {
+        let name = document.getElementById("name").value;
+        let age = document.getElementById("age").value;
+        let result = `제 이름은 ${name}이고 나이는 ${age}입니다.`;
+        document.getElementById("result").value = result;
+    }
+</script>

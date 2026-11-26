@@ -1,3 +1,13 @@
+<!-- 이벤트 리스너: 클릭, 마우스 이동 같은 이벤트가 발생했을 때 실행할 코드를 등록하는 속성
+
+:onclick, onmouseover, onmouseout, onmousedown, onmouseup 등
+순서대로 눌렀다가 뗀 뒤 실행, 커서가 들어왔을 때, 커서가 나갔을때, 누르고 있을때, 버튼을 누르지 않을 때
+onclick이랑 onmousedown의 차이:
+후자는 누른 채로 끌고나가면 실행이 되어있고 전자는 실행이 안됨
+== 버튼을 잘못 눌렀을 때 마우스를 밖으로 빼서 취소할 수 있음(onclick)
+
+this 키워드: 이벤트가 걸려있는 현재 태그 자신을 가리킴 -->
+
 <!DOCTYPE html>
 <html>
     <head>
@@ -9,5 +19,21 @@
         <img src="images/apple.png" alt="과일"
         onmouseover="this.src='images/banana.png'"
         onmouseout="this.src='images/apple.png'">
+        <!--속성 안 내용이 JS코드라서 script 태그가 필요 없음-->
     </body>
 </html>
+
+
+중간점검
+1번: <script src="test.js"></script>
+2번: <script></script>
+3번: 브라우저는 HTML을 위에서 아래로 한 줄씩 읽는데
+만약 <head></head>태그 안에 있으면 <body></body>의 요소가 만들어지기 전에 실행됨
+== 스크립트를 받고 실행하는 동안 화면 표시도 멈춰서 페이지가 늦게 뜸
+== body 맨 끝에다가 넣으면 내용을 먼저 읽어서 화면에 바로 표시(사용자가 더 빠르다고 느낌)
+근데 왜 head 태그에다가 쓰느냐?
+다크모드/방문자 분석/라이브러리 등
+
+<!--외부 스크립트 파일도 head body 어디든 쓸 수 있는데
+페이지 요소를 다루면 body, 아니면 head에 defer(HTML을 다 읽은 다음에 실행)-->
+

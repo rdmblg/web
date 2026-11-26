@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR&family=IBM+Plex+Sans+KR&display=swap" rel="stylesheet">
+    <style>
+        body {margin: 20px;
+        font-family: "IBM Plex Sans KR"}
+        th {text-align: left; width: 300px; padding: 10px; text-align: center;}
+        th:hover { background-color: rgb(134, 134, 179); color: white;}
+        .tables {border-collapse: collapse;}
+    </style>
+</head>
+
+<body>
+<h3>BMI 계산기</h3>
+<hr>
+<table border="1" class="tables">
+    <tr><th>몸무게 : <input id="weight" type="text"><br></th></tr>
+    <tr><th>키 : <input id="height" type="text"><br></th></tr>
+    <tr><th><button onclick="wave()">BMI 계산 결과</button><br></th></tr>
+    <tr><th>결과 : <input id="result" type="text" readonly></th></tr>
+</table>
+
+<script>
+    function wave(){
+        let weight = document.getElementById("weight").value;
+        weight = parseFloat(weight)
+        let height = document.getElementById("height").value;
+        height = parseFloat(height)
+
+        let bmi = weight / (height ** 2);
+        bmi = `당신의 bmi는 ${bmi}입니다.`;
+        document.getElementById("result").value = bmi;
+    }
+</script>
+</body></html>

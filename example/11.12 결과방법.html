@@ -1,3 +1,9 @@
+결과를 보여주는 두 가지 방법
+let k = 100, m = 200;
+let total = k + m;
+document.write("합계 : ", total);
+
+
 <!DOCTYPE html>
 <html>
     <head>
@@ -15,3 +21,5 @@
         </script>
     </body>
 </html>
+
+핵심 차이  —  document.write()는 변수 값을 바로 이어 쓰고, getElementById()는 <p id="result">처럼 미리 준비된 자리에 끼워 넣는다 — 값을 나중에 다시 바꾸고 싶을 때는 후자가 필수적이다.

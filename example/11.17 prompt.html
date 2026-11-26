@@ -1,4 +1,4 @@
-<script>
+<!-- <script>
     let age = prompt("나이를 입력하세요", "20");
     document.write("당신의 나이는 " + age + " 입니다.");
 
@@ -9,4 +9,45 @@
     document.write("<h3>당신의 나이는 " + age + " 입니다.</h3>");
     //취소 버튼을 누르게 되면 null이 들어감
     //h3 뒤에는 br이 필요없음 왜? 블럭태그니까
-</script>
+</script> -->
+
+
+<!-- prompt: 사용자에게 메시지를 보여주고 입력을 받는 창을 띄움(문자열로 반환)
+confirm: 확인/취소 버튼이 있는 창을 띄우고 확인=true, 취소=false 반환 -->
+
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>prompt 연습</title>
+        <style>
+            body {text-align: center;}
+        </style>
+    </head>
+
+    <body>
+        <h3 id="name">당신의 이름: </h3>
+        <script>
+            let name = prompt("이름을 입력해주세요", "도미란");
+            document.getElementById("name").innerHTML = `당신의 이름: ${name}`;
+        </script>
+
+        <button onclick="rename()">재입력하기</button>
+        <button onclick="reset()">초기화하기</button>
+
+        <script>
+            function rename() {
+                let x = prompt("이름을 재 입력 해주세용");
+                document.getElementById("name").innerHTML = `당신의 이름: ${x}`;
+            }
+
+            function reset() {
+                let y = confirm("정말 삭제할까요?");
+                if (y) {
+                document.getElementById("name").innerHTML = `이름이 초기화 되었습니다.`;
+                }
+            }
+        </script>
+    </body>
+</html>

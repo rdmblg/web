@@ -1,0 +1,21 @@
+<body>
+    메시지 입력: <input id="msg" type="text"><br>
+    <button onclick="msg()">출력하기</button><br>
+    결과: <input id="out" type="text" readonly>
+    
+    <script>
+        // function msg() {
+        //     let el = document.getElementById("msg");
+        //     let out = document.getElementById("out");
+        //     out.value = el.value;
+
+        function msg(){
+            let el = document.getElementById("msg").value;
+            let out = document.getElementById("out");
+            out.value = el;
+        }
+    </script>
+</body>
+<!--form은 입력한 내용을 서버로 보낼 때 씀
+그래서 이 코드에 form을 쓰면 button은 기본적으로 전송 버튼이라 새로고침돼서 결과가 사라짐
+여기에서는 innerHTML이 아니라 value를 쓰는데 그 이유는 input은 입력된 값을 value에 가지고 있기 때문-->
