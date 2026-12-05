@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>다크모드</title>
+    </head>
+
+    <body id="page">
+        <button id="toggleBtn" onclick="toggleDarkMode()">다크모드 켜기</button>
+        <script>
+            let isDark = false;
+            function toggleDarkMode() {
+            let page = document.getElementById("page");
+            if (isDark == false) {
+                page.style.backgroundColor = "#1c1e26";
+                document.getElementById("toggleBtn").innerHTML = "라이트모드 켜기";
+                isDark = true;
+            } else {
+                page.style.backgroundColor = "#ffffff";
+                document.getElementById("toggleBtn").innerHTML = "다크모드 켜기";
+                isDark = false;
+            }
+        }
+        </script>
+    </body>
+</html>

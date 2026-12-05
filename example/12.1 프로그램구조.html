@@ -1,0 +1,203 @@
+<!-- 프로그램의 3가지 기본 제어 구조
+1. 순차구조 : 명령이 아래로 차례대로 실행
+2. 선택 구조 : 조건에 따라 둘 중 하나를 선택해 실행
+3. 반복 구조 : 조건이 참인 동안 같은 명령을 반복 실행
+
+
+기본 if문
+<script>
+    if (a > b) {
+        document.write("a가 크다");
+        //참일 때 실행
+    }
+</script>
+
+if-else문
+<script>
+    let number = 10;
+    if (number % 2 == 0) {
+        documnet.write("짝수 : ", number);
+    }
+    else {
+        document.write("홀수 : ", number);
+    }
+</script>
+
+if-else if-else문
+<script>
+    let num = 10;
+    if (num > 0) {
+        document.write("양수입니다.");
+    }
+    else if (num == 0) {
+        document.write("0입니다.");
+    }
+    else {
+        document.write("음수입니다.");
+    }
+</script>
+
+실습1
+<script>
+    let score = 85;
+    if (score >= 65) {
+        document.write("합격입니다!");
+    }
+    else {
+        document.write("불합격입니다.");
+    }
+</script>
+
+학점 매기기(prompt)
+<script>
+    let jumsu = prompt("점수를 입력하세요", "90");
+    jumsu = parseInt(jumsu);
+    let grade;
+
+    if (jumsu >= 90)        grade = "A";
+    else if (jumsu >= 80)   grade = "B";
+    else if(jumsu >= 70)    grade = "C";
+    else if(jumsu >= 60)    grade = "D";
+    else                    grade = "F";
+
+    document.write(jumsu + "는" + grade + "입니다.");
+</script> -->
+
+<!-- 학점 매기기(웹폼 사용)
+<body>
+    점수를 입력해주세요<input type="text" id="jumsu"><br>
+    <button onclick="cals()">계산하기</button><br>
+    결과 <input type="text" id="result"><br>
+
+    <script>
+        function cals() {
+            let jumsu = document.getElementById("jumsu").value;
+            jumsu = parseInt(jumsu);
+            let grade;
+
+            if (jumsu >= 90)        grade = "A";
+            else if(jumsu >= 80)    grade = "B";
+            else if(jumsu >= 70)    grade = "C";
+            else if(jumsu >= 60)    grade = "D";
+            else                    grade = "F";
+
+            document.getElementById("result").value = grade;
+        }
+    </script>
+</body> -->
+
+<!-- 논리 연산자로 복합 조건 만들기
+<script>
+    let week = prompt("요일을 입력하세요", "월요일");
+    let dolist;
+    if (week == "월요일" || week == "화요일")
+        dolist = "자바스크립트 공부";
+    else if (week == "수요일" || week == "목요일")
+        dolist = "HTML 공부";
+    else if (week == "금요일" || week == "토요일")
+        dolist = "CSS 공부";
+    else
+        dolist = "쉬는날";
+
+    document.write("오늘의 할 일 " + dolist);
+</script> -->
+
+<!-- if 조건식의 다양한 표현
+<script>
+    if (1) document.write("Hello"); //항상 실행
+    if (0) document.write("Hi~")    //항상 생략
+
+    if (num % 3)
+        document.write("3의 배수 아님"); // 나머지가 0이 아니면 참
+    else
+        document.write("3의 배수"); // 나머지가 0일 시 실행
+</script> -->
+
+<!-- <script>
+    let message = "";   // 빈 문자열
+    if (!message) //기본은 문자가 써진거고 이건 문자가 안 써져있니?
+        document.write("암것도 입력되지 않음");
+    else
+        document.write(message);
+    // 0, 빈 문자열, undefined, null은 거짓으로 취급됨
+</script> -->
+
+<!-- 블록: {}로 묶인거 블록이라 부름 -->
+
+결과를 보여주는 두 가지 방법
+<!-- <script>
+    let number = 10;
+    if (number % 2 == 0) {
+        document.write("짝수");
+    }
+    else {
+        document.write("홀수");
+    }
+</script> -->
+
+<!-- <body>
+    <h2 id="result">안녕하세용</h2>
+    <script>
+        let number = 10;
+        let el = document.getElementById("result");
+        if (number % 2 == 0) {
+            el.innerHTML = "짝수";
+        }
+        else {
+            el.innerHTML = "홀수";
+        }
+    </script>
+</body> -->
+
+<!-- 웹폼으로 입력, 출력하기
+<body>
+숫자 입력: <input type="text" id="num">
+<button onclick="cals()">판별하기</button>
+결과 <input type="text" id="result" readonly>
+
+<script>
+    function cals() {
+    let num = document.getElementById("num").value;
+    num = parseInt(num);
+    //여기도 감싸야함 왜냐면 JS는 열리자마자 한 번만 실행돼서
+
+    if (num % 2) {
+        document.getElementById("result").value = "홀수입니다.";
+    }
+    else {
+        document.getElementById("result").value = "짝수입니다.";
+    }
+}
+</script>
+</body> -->
+
+<!-- 교수님 코드
+숫자 입력: <input id="num" type="text" value="50">
+<button onclick="checkNum()">판별하기</button>
+결과: <input id="out" type="text" readonly>
+<script>
+function checkNum() {
+    let num = parseInt(document.getElementById("num").value);
+    let el = document.getElementById("out");
+    if (num % 2 == 0) el.value = num + "은(는) 짝수";
+    else el.value = num + "은(는) 홀수";
+}
+</script> -->
+
+<body>
+첫 번째 수: <input id="num1" value="10">  두 번째 수: <input id="num2" value="3">
+<input type="radio" id="opAdd" name="op" value="add" checked>덧셈 <input type="radio" id="opSub" name="op" value="sub">뺄셈
+<input type="radio" id="opMul" name="op" value="mul">곱셈 <input type="radio" id="opDiv" name="op" value="div">나눗셈
+<button onclick="calculate()">계산하기</button>  결과: <input id="resultBox" readonly>
+<script>
+function calculate() {
+    let n1 = parseFloat(document.getElementById("num1").value);
+    let n2 = parseFloat(document.getElementById("num2").value);
+    let out = document.getElementById("resultBox");
+    if (document.getElementById("opAdd").checked)      out.value = n1 + n2;
+    else if (document.getElementById("opSub").checked) out.value = n1 - n2;
+    else if (document.getElementById("opMul").checked) out.value = n1 * n2;
+    else                                               out.value = n1 / n2;
+}
+</script>
+</body>

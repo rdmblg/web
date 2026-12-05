@@ -1,0 +1,293 @@
+<!-- while 문
+<script>
+    let total = 0, count = 1;
+    while (count <= 10) {
+        total = total + count;
+        count = count + 1;
+    }
+    document.write("합계 : ", total)
+</script> -->
+
+<!-- <script>
+    let count = 90; 
+    while (count <= 100) {
+        document.write(count);
+        count++;
+    }
+</script> -->
+
+<!-- <script>
+    let n = prompt("입력하세요", "90");
+    n = parseInt(n);
+    let count = 1, total = 0;
+
+    while(count <= n) {
+        total = count + total;
+        count++;
+    }
+    document.write(n + "합계 " + total);
+</script> -->
+
+
+<!-- //여기 다시하기
+<script>
+    let min = 1, max = 100;
+    let count = 1, total = 0;
+    while (count <= 100) {
+        let num = Math.floor(Math.random()
+              * (max - min + 1)) + min;
+        total = total + num;
+        count = count + 1;
+        }
+    document.write("합계 = ", total);
+</script> -->
+
+
+<!-- <script>
+    let i = 0; sum = 0;
+    while (true) {
+        sum += 1;
+        if (sum > 1000) break;
+        i++;
+    }
+document.write(i + "까지 더하면 3000을 넘음 : " + sum);
+</script> -->
+
+
+<!-- do-while문
+while문과 비슷하지만 조건 검사를 반복문의 끝에서 함
+조건이 처음부터 거짓이어도 최소 한 번은 실행
+
+for문
+<script>
+    let total = 0;
+    for (let count = 1; count <= 10; count++) {
+        total = total + count;
+    }
+    document.write("합계 : ", total);
+</script> -->
+
+<!-- <script>
+    for (let size = 10; size < 35; size += 5) {
+        document.write(
+        "<span style='font-size:" + size + "px'> " + size + "px </span>");
+    }
+    // 'font-size:" + size + "px' 이게 하나임
+    // " + size + "px
+    //"<span style='font-size:"  +  size  +  "px'>"
+    //문자열 끝 ↑          ↑ 변수     ↑ 문자열 다시 시작
+</script> -->
+
+<!-- <script>
+    for (let i = 1; i <= 6; i++) {
+        document.write("<h" + i + ">header" + i + "</h" + i + ">");
+    }
+</script> -->
+
+<!-- <script>
+let num = 0;
+while (num < 5) {
+    num += 1;
+    if (num == 3) continue;  // 조건식으로 바로 이동, 3이면 넘기기
+    document.write(num, " ");
+    // continue: 현재 반복의 나머지를 건너뛰고 다음 반복으로 넘어간다
+    break, continue 모두 가장 안쪽 반복문 하나에만 영향을 줌
+}
+</script> -->
+
+<!-- <script>
+    for (let num = 1; num <= 5; num++) {
+        if (num == 3) continue;
+        document.write(num);
+    }
+</script> -->
+
+<!-- <script>
+    let dan = 2;
+    while (dan < 10) {
+        document.write("<h3>" + dan + "</h3>");
+        let i = 1;
+        while (i < 10) {
+            document.write(dan * i + "<br>");
+            i++;
+        }
+        dan++;
+    }
+</script> -->
+
+<!-- <script>
+    for (let dan = 2; dan <= 9; dan++){
+        document.write("<h3>" + dan + "</h3>");
+    for (let i = 1; i < 10; i++) {
+        document.write(i * dan + "<br>");
+    }}
+</script> -->
+
+<!-- <script>
+document.write("<table border=2>");
+for (let i = 1; i <= 9; i++) {
+    document.write("<tr><td>" + i + "</td>");
+    for (let j = 2; j <= 9; j++) {
+        document.write("<td>" + i*j + "</td>");
+    }
+    document.write("</tr>");
+}
+document.write("</table>");
+</script> -->
+
+<!-- <script>
+    let sum = 0;
+    for (let i = 1; i <= 100; i++){
+        if (i % 2 == 0) continue;
+        sum += i;
+    }
+    document.write(sum);
+</script>
+
+<script>
+    let summ = 0;
+    for (let i = 1; i <= 100; i++) {
+        if (i % 2 != 0) continue;
+        summ += i;
+    }
+    document.write(summ);
+</script> -->
+
+<!-- <script>
+    let total = 0;
+    for (sum = 1; sum <= 10; sum++) {
+        total = sum + total;
+    }
+    document.write(total);
+</script> -->
+
+<!-- <body>
+    <p id="total">여기에 뭐라고 쓰게</p>
+    <p id="result"></p>
+    <script>
+        let total = 0;
+        for (let sum = 1; sum <= 10; sum++) {
+            total = sum + total;
+        }
+        document.getElementById("total").innerHTML = total;
+        let result = document.getElementById("result");
+        result.innerHTML = "안녕";
+        // value는 입력 요소에만 씀(input, textarea, select)
+        // innerHTML은 p, h1-h6, div, span
+    </script>
+</body> -->
+
+<!-- 입력: <input type="text" id="input">
+<button onclick="baby()">누르기</button>
+결과: <input type="text" id="result">
+
+<script>
+    function baby() {
+    let num = parseInt(document.getElementById("input").value);
+    let sum = 0;
+    for (let total = 1; total <= num; total++) {
+        sum = sum + total;
+    }
+    document.getElementById("result").value = sum;
+}
+// input으로 받을 때 parseInt빼지 않기
+// 변수 초기화 하는거 항상 주의!!
+</script>
+
+<script>
+// ===== 표준 내장 함수 =====
+// alert(메시지)          : 브라우저에 메시지 창 띄움
+//                          예) alert("안녕하세요!")
+// prompt(메시지, 기본값)  : 사용자 입력을 "문자열"로 받음
+//                          예) let name = prompt("이름은?")
+// parseInt() / parseFloat() : 문자열 → 정수 / 실수로 변환
+//                          예) parseInt("123") → 123
+//                              parseInt("3.7") → 3, parseFloat("3.7") → 3.7
+// Math.max() / Math.min()   : 여러 값 중 최댓값 / 최솟값 반환
+//                          예) Math.max(10, 20, 30) → 30
+//                              Math.min(10, 20, 30) → 10
+</script> -->
+
+<!-- <script>
+    function print(message) {
+        document.write(message);
+    }
+
+    print("안녕하세용");
+
+    function greet(name) {
+    return "안녕하세요, " + name + "님!";
+}
+    document.write(greet("길동"));
+
+    function add(num1, num2) {
+        return num1 + num2;
+    }
+
+    let total = add(10, 20)
+    document.write("합계 = ", total);
+
+    document.write("합계 = ", add(10, 20));
+
+    function average(a, b, c, d, e) {
+        return (a + b + c + d + e) / 5;
+    }
+    document.write("평균 = ", average(100,200,300,400,500));
+</script> -->
+
+<!-- <script>
+    function calcul(coffee, price, discount) {
+        if (price >= 4000) {
+            price = price - discount;
+        }
+        document.write("주문하신 " + coffee + "나왔습니다.<br>");
+        document.write("가격은 " + price + "원 입니다.");
+    }
+
+    calcul("아메리카노", 5000, 500);
+
+    교수님 코드
+    function calculatePrice(menuName, price, isDiscount) {
+    let finalPrice = price;
+    if (isDiscount === true) {
+        finalPrice = price - 500;   // 할인 적용 시 500원 차감
+    }
+    return menuName + "의 최종 가격은 " + finalPrice + "원입니다.";
+}
+ 
+document.write(calculatePrice("아메리카노", 4000, true), "<br>");
+document.write(calculatePrice("카페라떼", 4500, false));
+
+</script> -->
+
+
+<!-- <h1 id="test" style="color: black;">This is a heading.</h1>
+<script>
+    function func() {
+        let e = document.getElementById("test");
+        if (e.style.color == "black")
+        e.style.color = "red";
+        else
+        e.style.color = "black";
+    }
+</script>
+<button type="button" onclick="func()">클릭하세요!</button> -->
+
+<body id="page">
+<button id="toggle" onclick="black()">다크모드</button>
+<script>
+    let tog = false;
+    function black() {
+        if (!tog) // 다크모드
+        {
+            page.style.backgroundColor = "black";
+            document.getElementById("toggle").innerHTML = "라이트모드"
+            tog = true;
+        }
+        else {
+            page.style.backgroundColor = "white";
+            document.getElementById("toggle").innerHTML = "다크모드"
+            tog = false;
+        }
+    }
+</script></body>

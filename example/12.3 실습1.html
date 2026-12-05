@@ -1,0 +1,28 @@
+<body>
+    첫 번째 수 <input type="text" id="one">
+    두 번째 수 <input type="text" id="two">
+    <button onclick="add()">합 계산하기</button>
+    <button onclick="avvg()">평균 계산하기</button> 
+    합 <input type="text" id="oneresult" readonly>
+    평균 <input type="text" id="tworesult" readonly>
+
+<script>
+    function add(x, y)
+    {
+        return x + y;
+    }
+
+    function avvg(x, y)
+    {
+        return (x+y) / 2;
+    }
+    
+    let onee = pasreInt(document.getElementById("one").value);
+    let twoo = pasreInt(document.getElementById("two").value);
+    let total = add(onee, twoo);
+    let avg = avvg(one, two);
+
+    document.getElementById("oneresult").value = total;
+    document.getElementById("tworesult").value = avg;
+</script>
+</body>
